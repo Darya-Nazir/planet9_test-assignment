@@ -1,0 +1,63 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Currency {
+  symbol: String!
+  decimals: Int!
+}
+
+type Chain {
+  id: String!
+  name: String!
+  chainId: Int
+  nativeCurrency: Currency!
+  type: String!
+}
+
+type Token {
+  symbol: String!
+  name: String!
+  address: String!
+  decimals: Int!
+}
+
+type TokenBalanceModel {
+  symbol: String!
+  balance: String!
+  rawBalance: String!
+  decimals: Int!
+  usdValue: Float!
+  address: String
+}
+
+type Portfolio {
+  address: String!
+  chain: String!
+  nativeBalance: TokenBalanceModel!
+  tokens: [TokenBalanceModel!]!
+  totalUsdValue: Float!
+}
+
+type Price {
+  symbol: String!
+  usd: Float!
+}
+
+type Transaction {
+  hash: String!
+  from: String!
+  to: String!
+  value: String!
+  symbol: String!
+  timestamp: Int!
+  status: String!
+}
+
+type Query {
+  chains: [Chain!]!
+  tokens(chainId: String!): [Token!]!
+  portfolio(address: String!, chainId: String!): Portfolio!
+  prices(symbols: [String!]!): [Price!]!
+  transactions(address: String!, chainId: String!, limit: Int = 10): [Transaction!]!
+}
